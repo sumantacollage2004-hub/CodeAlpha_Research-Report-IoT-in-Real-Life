@@ -1,0 +1,356 @@
+/* =============================================
+   IoT Research Report – Smart Homes
+   External Stylesheet
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* ── Page Setup ── */
+@page {
+  size: A4;
+  margin: 22mm 20mm 25mm 22mm;
+  @bottom-center {
+    content: "IoT in Smart Homes  ·  " counter(page) " of " counter(pages);
+    font-family: 'Inter', sans-serif;
+    font-size: 8pt;
+    color: #6b7280;
+    border-top: 0.5pt solid #d1d5db;
+    padding-top: 4pt;
+  }
+}
+
+@page :first {
+  @bottom-center { content: none; }
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Root Variables ── */
+:root {
+  --blue-deep: #1e3a5f;
+  --blue-mid:  #2563eb;
+  --blue-light:#dbeafe;
+  --teal:      #0d9488;
+  --teal-light:#ccfbf1;
+  --amber:     #d97706;
+  --amber-light:#fef3c7;
+  --gray-900:  #111827;
+  --gray-700:  #374151;
+  --gray-500:  #6b7280;
+  --gray-200:  #e5e7eb;
+  --white:     #ffffff;
+}
+
+/* ── Body ── */
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.75;
+  color: var(--gray-700);
+  background: #f8fafc;
+}
+
+/* ════════════════════════════════════════════
+   COVER PAGE
+   ════════════════════════════════════════════ */
+.cover {
+  page: cover;
+  height: 297mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(145deg, var(--blue-deep) 0%, #0f2442 60%, #0d1b2e 100%);
+  color: var(--white);
+  page-break-after: always;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37,99,235,.35) 0%, transparent 70%);
+}
+
+.cover::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(13,148,136,.28) 0%, transparent 70%);
+}
+
+.cover-badge {
+  background: rgba(37,99,235,.25);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 30px;
+  padding: 6px 20px;
+  font-size: 8.5pt;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  color: #bfdbfe;
+}
+
+.cover-icon {
+  font-size: 52pt;
+  margin-bottom: 16px;
+}
+
+.cover h1 {
+  font-family: 'Merriweather', serif;
+  font-size: 28pt;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+
+.cover .subtitle {
+  font-size: 13pt;
+  font-weight: 300;
+  color: #93c5fd;
+  margin-bottom: 40px;
+}
+
+.cover-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--blue-mid));
+  border-radius: 2px;
+  margin: 0 auto 40px;
+}
+
+.cover-meta {
+  font-size: 9pt;
+  color: #cbd5e1;
+  line-height: 2;
+}
+
+.cover-meta strong {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+/* ════════════════════════════════════════════
+   REPORT BODY
+   ════════════════════════════════════════════ */
+.report {
+  max-width: 170mm;
+  margin: 0 auto;
+  padding: 10mm 0;
+}
+
+/* ── Section Headers ── */
+h2.section-title {
+  font-family: 'Merriweather', serif;
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--blue-deep);
+  border-left: 4px solid var(--blue-mid);
+  padding-left: 12px;
+  margin: 28px 0 12px;
+  page-break-after: avoid;
+}
+
+h3.sub-title {
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: var(--teal);
+  margin: 16px 0 6px;
+  page-break-after: avoid;
+}
+
+/* ── Abstract Box ── */
+.abstract {
+  background: var(--blue-light);
+  border-left: 4px solid var(--blue-mid);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin: 0 0 24px;
+  font-size: 9.5pt;
+  color: #1e3a5f;
+  font-style: italic;
+}
+
+.abstract strong {
+  font-style: normal;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 4px;
+  color: var(--blue-mid);
+  text-transform: uppercase;
+  font-size: 8pt;
+  letter-spacing: .08em;
+}
+
+/* ── Body Text ── */
+p {
+  margin-bottom: 10px;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* ── Info Cards ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  padding: 12px 14px;
+  page-break-inside: avoid;
+}
+
+.card-icon { font-size: 20pt; margin-bottom: 6px; display: block; }
+.card-label {
+  font-size: 7.5pt;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--gray-500);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.card-value {
+  font-size: 9.5pt;
+  font-weight: 600;
+  color: var(--gray-900);
+  line-height: 1.4;
+}
+
+/* ── Highlight / callout ── */
+.callout {
+  background: var(--teal-light);
+  border-left: 4px solid var(--teal);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin: 14px 0;
+  font-size: 9.5pt;
+  color: #134e4a;
+  page-break-inside: avoid;
+}
+
+.callout-amber {
+  background: var(--amber-light);
+  border-left-color: var(--amber);
+  color: #78350f;
+}
+
+/* ── Stat Row ── */
+.stat-row {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.stat-box {
+  flex: 1;
+  background: var(--blue-deep);
+  color: var(--white);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  page-break-inside: avoid;
+}
+
+.stat-num {
+  font-size: 18pt;
+  font-weight: 700;
+  color: #60a5fa;
+  display: block;
+  line-height: 1.1;
+}
+
+.stat-desc {
+  font-size: 7.5pt;
+  color: #cbd5e1;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+/* ── Table ── */
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+  margin: 12px 0;
+  page-break-inside: avoid;
+}
+
+.ref-table th {
+  background: var(--blue-deep);
+  color: var(--white);
+  padding: 7px 10px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.ref-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--gray-200);
+  vertical-align: top;
+}
+
+.ref-table tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+/* ── Ordered List ── */
+ol.styled {
+  padding-left: 20px;
+  margin: 8px 0 12px;
+}
+
+ol.styled li {
+  margin-bottom: 6px;
+  font-size: 9.5pt;
+}
+
+/* ── References ── */
+.references {
+  margin-top: 28px;
+  page-break-before: always;
+}
+
+.references h2 {
+  font-family: 'Merriweather', serif;
+  font-size: 13pt;
+  font-weight: 700;
+  color: var(--blue-deep);
+  border-bottom: 2px solid var(--blue-mid);
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+
+.ref-item {
+  font-size: 8.5pt;
+  color: var(--gray-700);
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--gray-200);
+  line-height: 1.6;
+}
+
+.ref-num {
+  font-weight: 700;
+  color: var(--blue-mid);
+  margin-right: 8px;
+}
+
+/* ── Footer rule ── */
+.section-rule {
+  border: none;
+  border-top: 1px solid var(--gray-200);
+  margin: 20px 0;
+}
